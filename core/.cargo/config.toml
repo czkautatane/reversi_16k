@@ -1,0 +1,7 @@
+[target.wasm32-wasip1]
+rustflags = [
+  "-C", "link-arg=--stack-first",
+  "-C", "link-arg=-zstack-size=256",
+  "-C", "link-arg=--export=__heap_base",
+  "-C", "link-arg=--export=__data_end",
+]

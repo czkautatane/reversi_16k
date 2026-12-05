@@ -1,0 +1,18 @@
+[package]
+name = "reversi16k"
+version = "0.1.0"
+edition = "2021"
+description = "本体 16KB・RAM 2KB に収めたリバーシのコアモデル (wasm)"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.test]
+opt-level = 3
