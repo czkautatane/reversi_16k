@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REVERSI 16K</title>
+<meta name="description" content="本体 16KB・RAM 2KB のリバーシ。コアは WebAssembly、GUI は別ファイル。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>REVERSI <span>16K</span></h1>
+  <p class="sub">本体 16KB・RAM 2KB に収めたリバーシ</p>
+</header>
+
+<main>
+  <section class="board-wrap" aria-label="盤面">
+    <div class="cols" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+    <div class="rows" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div id="board" role="grid"></div>
+  </section>
+
+  <aside class="panel">
+    <div class="scores">
+      <div class="score" id="score-1"><i class="disc black"></i><b id="count-1">2</b><small>黒</small></div>
+      <div class="score" id="score-2"><i class="disc white"></i><b id="count-2">2</b><small>白</small></div>
+    </div>
+    <p id="status" class="status" aria-live="polite">読み込み中…</p>
+    <p id="eval" class="eval"></p>
+
+    <div class="players">
+      <label>黒 <select id="player-1"></select></label>
+      <label>白 <select id="player-2"></select></label>
+    </div>
+    <div class="buttons">
+      <button id="new">新しい対局</button>
+      <button id="undo">1手戻す</button>
+    </div>
+    <label class="check"><input type="checkbox" id="hints" checked> 打てるマスを表示</label>
+
+    <h2>棋譜</h2>
+    <ol id="kifu" class="kifu"></ol>
+  </aside>
+</main>
+
+<footer>
+  <p id="spec">本体 — B / 16384 B ・ RAM — B / 2048 B</p>
+  <p>コア (rules + AI): <code>reversi.wasm</code> ・ GUI: <code>gui.js</code> / <code>ai-worker.js</code></p>
+</footer>
+
+<script src="gui.js"></script>
+</body>
+</html>
